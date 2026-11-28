@@ -106,6 +106,32 @@ a:focus-visible { outline: 2px solid #2166ed; outline-offset: 4px; border-radius
 .legal-contents a:hover { color: #16489a; background: #e9eff9; text-decoration: underline; }
 
 .legal-article { max-width: 75ch; outline-offset: 4px; }
+.legal-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: .75rem;
+  margin-bottom: 1.75rem;
+}
+.legal-highlights div {
+  padding: .85rem 1rem;
+  border-radius: 12px;
+  background: #edf1fa;
+  border: 1px solid #d5deeb;
+}
+.legal-highlights strong {
+  display: block;
+  font-size: .92rem;
+  font-weight: 650;
+  color: #142034;
+}
+.legal-highlights span {
+  display: block;
+  margin-top: .2rem;
+  font-size: .82rem;
+  line-height: 1.4;
+  color: #44536a;
+}
+.legal-article li strong { color: #142034; font-weight: 640; }
 .legal-article section { padding-bottom: 1.85rem; }
 .legal-article section + section { border-top: 1px solid #d5deeb; padding-top: 1.65rem; }
 .legal-article h2 {

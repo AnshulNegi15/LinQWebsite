@@ -17,10 +17,20 @@ function PolicyText({ text, links }) {
   return <>{parts}{text.slice(last ? last.start + last.label.length : 0)}</>
 }
 
+function PolicyListText({ text, links }) {
+  const colonIdx = text.indexOf(':')
+  if (colonIdx > 0 && colonIdx < 48 && !text.slice(0, colonIdx).includes('http')) {
+    const label = text.slice(0, colonIdx + 1)
+    const rest = text.slice(colonIdx + 1)
+    return <><strong>{label}</strong><PolicyText text={rest} links={links} /></>
+  }
+  return <PolicyText text={text} links={links} />
+}
+
 function PolicyBlock({ block, links }) {
   if (block.type === 'heading') return <h3>{block.text}</h3>
   if (block.type === 'list') {
-    return <ul>{block.items.map(item => <li key={item}><PolicyText text={item} links={links} /></li>)}</ul>
+    return <ul>{block.items.map(item => <li key={item}><PolicyListText text={item} links={links} /></li>)}</ul>
   }
   return <p><PolicyText text={block.text} links={links} /></p>
 }
@@ -64,6 +74,14 @@ export default function LegalPage({ policy, isTerms }) {
         </nav>
 
         <article className="legal-article" id="policy" tabIndex={-1} aria-label={policy.title}>
+          {!isTerms && (
+            <div className="legal-highlights" aria-label="Privacy highlights">
+              <div><strong>Zero Ads</strong><span>No data selling or affiliate redirects</span></div>
+              <div><strong>No Tracking</strong><span>No IDFA or cross-app tracking</span></div>
+              <div><strong>Local AI Search</strong><span>Embeddings stay on your device</span></div>
+              <div><strong>Full Control</strong><span>Export or delete account anytime</span></div>
+            </div>
+          )}
           {policy.sections.map(section => (
             <section key={section.id} id={section.id} aria-labelledby={section.id + '-heading'}>
               <h2 id={section.id + '-heading'}>{section.heading}</h2>
