@@ -638,52 +638,12 @@ html::-webkit-scrollbar { display: none; }
   text-underline-offset: 4px;
 }
 #page-end { background: var(--page-mist); color: #172443; border-top: 1px solid #273c552e; }
-#page-end .footer-main {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding-block: 22px 18px;
-}
-#page-end .footer-brand-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #273c551a;
-}
-.footer-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 600;
-  font-size: 16px;
-  letter-spacing: -0.02em;
-  color: #172443;
-}
-.footer-brand img { border-radius: 7px; }
-.footer-appstore-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 16px;
-  border-radius: 12px;
-  background: #101317;
-  color: #fff;
-  text-decoration: none;
-  transition: background .18s ease, transform .18s ease;
-}
-.footer-appstore-badge:hover { background: #263244; transform: translateY(-1px); }
-.footer-appstore-copy { display: flex; flex-direction: column; line-height: 1.1; }
-.footer-appstore-copy small { font-size: 10px; font-weight: 500; opacity: 0.85; letter-spacing: 0.01em; }
-.footer-appstore-copy strong { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
 #page-end .footer-nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   column-gap: clamp(16px, 3.2vw, 46px);
-  padding-block: 4px;
+  padding-block: 14px;
   font-size: 14px;
 }
 .footer-nav a { display: flex; align-items: center; min-height: 44px; }
