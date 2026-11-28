@@ -1,6 +1,9 @@
 {
   "title": "Terms of Use",
-  "metadata": [],
+  "metadata": [
+    "Last Updated: November 29, 2026",
+    "Effective Date: November 29, 2026"
+  ],
   "sections": [
     {
       "id": "acceptance-of-terms",
@@ -8,7 +11,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Acceptance of Terms These Terms of Use (\" Terms \") form a legally binding agreement between you (\" you \" or \" User \") and LinQ, operating the LinQ application (\" LinQ \", \" we \", \" us \" or \" our \"). They govern your access to and use of the LinQ mobile application, website and related features and services (collectively, the \" Service \"). By downloading, installing, accessing or using the Service, you confirm that you have read and understood these Terms and agree to them and to our Privacy Policy, which is incorporated by reference. If you do not agree, do not access or use the Service. We may update these Terms. For material changes, we will provide reasonable advance notice through the App, our website or another appropriate channel where practicable and as required by law. The updated Terms will state their effective date. Where applicable law requires renewed consent, we will obtain it. Continued use after the effective date may constitute acceptance only to the extent permitted by applicable law."
+          "text": "These Terms of Use (\"Terms\") form a legally binding agreement between you (\"you\" or \"User\") and LinQ, operating the LinQ application (\"LinQ\", \"we\", \"us\" or \"our\"). They govern your access to and use of the LinQ mobile application, website and related features and services (collectively, the \"Service\"). By downloading, installing, accessing or using the Service, you confirm that you have read and understood these Terms and agree to them and to our Privacy Policy, which is incorporated by reference. If you do not agree, do not access or use the Service. We may update these Terms. For material changes, we will provide reasonable advance notice through the App, our website or another appropriate channel where practicable and as required by law. The updated Terms will state their effective date. Where applicable law requires renewed consent, we will obtain it. Continued use after the effective date may constitute acceptance only to the extent permitted by applicable law."
         }
       ]
     },
@@ -284,7 +287,7 @@
         },
         {
           "type": "text",
-          "text": "Collaborative Spaces allow users to organise and share content with other LinQ users. The user who creates a Collaborative Space is its owner and is responsible for managing membership and activity within the Space. A Collaborative Space cannot be manually deleted by its owner. A Collaborative Space is automatically removed when its last remaining member leaves the Space."
+          "text": "Collaborative Spaces allow users to organise and share content with invited LinQ users. The user who creates a Collaborative Space is its owner and is responsible for managing membership and activity within the Space. A Space owner may delete a Collaborative Space at any time, and a Collaborative Space is also automatically removed when its last remaining member leaves the Space."
         },
         {
           "type": "heading",
@@ -346,7 +349,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "LinQ uses artificial intelligence and machine-learning technologies, including services and models provided by NVIDIA Neotron and Google Gemini, to support certain features of the App. These features may include, depending on the functionality available:"
+          "text": "LinQ uses artificial intelligence and machine-learning technologies, including Google Gemini and on-device machine-learning models, to support certain features of the App. These features may include, depending on the functionality available:"
         },
         {
           "type": "list",
@@ -745,12 +748,13 @@
         },
         {
           "type": "text",
-          "text": "These Terms of Use are effective as of October 7, 2026."
+          "text": "These Terms of Use are effective as of November 29, 2026."
         }
       ]
     }
   ],
   "links": {
+    "Privacy Policy": "/privacy/",
     "support@trylinq.tech": "mailto:support@trylinq.tech",
     "https://trylinq.tech": "https://trylinq.tech/"
   }
