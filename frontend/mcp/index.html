@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Explore five read-only LinQ MCP tools with sample conversations about bookmarks and collections in ChatGPT and Claude.">
+  <title>LinQ MCP — Ask about the links you saved</title>
+  <link rel="icon" href="/landing/assets/current/linq-icon.png">
+  <link rel="preload" as="font" href="/landing/assets/geist.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/mcp/mcp.css">
+  <script type="module" src="/mcp/mcp.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 7V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0 3h20"/></symbol>
+  </svg>
+  <header class="site-header">
+    <a class="brand" href="/"><img src="/landing/assets/current/linq-icon.png" width="30" height="30" alt="">LinQ</a>
+    <nav aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="#examples">Examples</a>
+      <a href="#tools">Tools</a>
+      <a href="/support/">Support</a>
+    </nav>
+    <a class="store" href="https://apps.apple.com/app/apple-store/id6767166212?pt=128867068&amp;ct=website&amp;mt=8"
+       target="_blank" rel="noopener noreferrer"><img src="/landing/assets/app-store-badge.svg" width="120" height="40" alt="Download LinQ on the App Store"></a>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">Ask about the links you saved.</h1>
+        <p>See how ChatGPT and Claude can use LinQ MCP to find your bookmarks and explore your collections.</p>
+        <a href="#tools" class="explore">Explore all five tools <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div id="examples" role="region" aria-label="Sample conversations" aria-roledescription="carousel">
+        <div class="fan" aria-hidden="true">
+          <img class="outer left" src="/landing/assets/hero/reddit-post.webp" alt="">
+          <img class="inner left" src="/landing/assets/hero/cyera-mobile.webp" alt="">
+          <img class="outer right" src="/landing/assets/hero/streetwear-edit.jpg" alt="">
+          <img class="inner right" src="/landing/assets/hero/aonnoy-mobile.webp" alt="">
+        </div>
+        <div class="conversation" tabindex="-1">
+          <div class="bar">
+            <div class="identity"><img src="/landing/assets/current/linq-icon.png" width="32" height="32" alt="">LinQ MCP</div>
+            <div class="controls" hidden>
+              <span id="counter"></span>
+              <button type="button" aria-label="Previous example" aria-controls="slides" data-step="-1"><svg aria-hidden="true"><use href="#next"/></svg></button>
+              <button type="button" aria-label="Next example" aria-controls="slides" data-step="1"><svg aria-hidden="true"><use href="#next"/></svg></button>
+            </div>
+          </div>
+          <div id="slides" aria-live="polite" aria-atomic="true">
+            <article id="example-search" aria-label="Search bookmarks, example 1 of 5">
+              <p class="question">Which design sites did I save last week?</p>
+              <p class="reply">You saved two design sites. Both are starred.</p>
+              <ul>
+                <li><img class="purple" alt="" src="/landing/assets/hero/cyera-mobile.webp" width="54" height="54"><div><strong>Web design by Cyera</strong><span>secure-the-unknown.cyera.com</span></div></li>
+                <li><img class="folio" alt="" src="/landing/assets/hero/aonnoy-mobile.webp" width="54" height="54"><div><strong>Portfolio design by Aonnoy Sengupta</strong><span>aonnoysengupta.com</span></div></li>
+              </ul>
+              <p class="method">Tool <code>search_bookmarks</code></p>
+            </article>
+            <article id="example-bookmark" aria-label="Look up a bookmark, example 2 of 5">
+              <p class="question">Where did I put that portfolio?</p>
+              <p class="reply">You starred it and saved it in Design on Tuesday.</p>
+              <ul>
+                <li><img class="folio" alt="" src="/landing/assets/hero/aonnoy-mobile.webp" width="54" height="54"><div><strong>Portfolio design by Aonnoy Sengupta</strong><span>aonnoysengupta.com</span></div></li>
+                <li><span class="folder"><svg aria-hidden="true"><use href="#folder"/></svg></span><div><strong>Design</strong><span>Personal collection</span></div></li>
+              </ul>
+              <p class="method">Tool <code>get_bookmark</code></p>
+            </article>
+            <article id="example-recent" aria-label="Browse bookmarks, example 3 of 5">
+              <p class="question">Show me the last two links I saved.</p>
+              <p class="reply">Your latest saves are a video and a Reddit post.</p>
+              <ul>
+                <li><img class="street" alt="" src="/landing/assets/hero/streetwear-edit.jpg" width="54" height="54"><div><strong>Streetwear edit</strong><span>TikTok · Today</span></div></li>
+                <li><img class="cat" alt="" src="/landing/assets/hero/reddit-post.webp" width="54" height="54"><div><strong>A little time with my cat</strong><span>Reddit · Yesterday</span></div></li>
+              </ul>
+              <p class="method">Tool <code>list_bookmarks</code></p>
+            </article>
+            <article id="example-collections" aria-label="Find collections, example 4 of 5">
+              <p class="question">Which collections start with D?</p>
+              <p class="reply">You have two collections starting with D.</p>
+              <ul>
+                <li><span class="folder"><svg aria-hidden="true"><use href="#folder"/></svg></span><div><strong>Design</strong><span>Personal collection</span></div></li>
+                <li><span class="folder"><svg aria-hidden="true"><use href="#folder"/></svg></span><div><strong>Downtime</strong><span>Personal collection</span></div></li>
+              </ul>
+              <p class="method">Tool <code>list_collections</code></p>
+            </article>
+            <article id="example-collection" aria-label="Open a collection, example 5 of 5">
+              <p class="question">What’s in my Downtime collection?</p>
+              <p class="reply">These are the two newest links in Downtime.</p>
+              <ul>
+                <li><img class="street" alt="" src="/landing/assets/hero/streetwear-edit.jpg" width="54" height="54"><div><strong>Streetwear edit</strong><span>TikTok · Today</span></div></li>
+                <li><img class="cat" alt="" src="/landing/assets/hero/reddit-post.webp" width="54" height="54"><div><strong>A little time with my cat</strong><span>Reddit · Yesterday</span></div></li>
+              </ul>
+              <p class="method">Tool <code>get_collection</code></p>
+            </article>
+          </div>
+        </div>
+      </div>
+      <p class="caption">Preview only. These examples use sample bookmarks.</p>
+    </section>
+    <section id="tools" aria-labelledby="tool-title">
+      <div class="tools-intro">
+        <h2 id="tool-title">Five tools.<br><em>Read only.</em></h2>
+        <p>LinQ uses the Model Context Protocol (MCP) to let an assistant look up saved links. These tools can’t edit or delete bookmarks.</p>
+      </div>
+      <ul class="tool-list">
+        <li>
+          <a href="#example-search">
+            <span class="tool-copy">
+              <strong>Search bookmarks</strong>
+              <code>search_bookmarks</code>
+              <span>Find a saved link by title or website. Narrow it down by collection, date or starred status.</span>
+            </span>
+            <span class="tool-action">Example <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a href="#example-bookmark">
+            <span class="tool-copy">
+              <strong>Look up a bookmark</strong>
+              <code>get_bookmark</code>
+              <span>Check one link’s title, website, save date and collections.</span>
+            </span>
+            <span class="tool-action">Example <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a href="#example-recent">
+            <span class="tool-copy">
+              <strong>Browse bookmarks</strong>
+              <code>list_bookmarks</code>
+              <span>Browse recent saves, or filter by date, website, collection or stars without a search term.</span>
+            </span>
+            <span class="tool-action">Example <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a href="#example-collections">
+            <span class="tool-copy">
+              <strong>Find collections</strong>
+              <code>list_collections</code>
+              <span>See your personal collections in alphabetical order or find one by the start of its name.</span>
+            </span>
+            <span class="tool-action">Example <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a href="#example-collection">
+            <span class="tool-copy">
+              <strong>Open a collection</strong>
+              <code>get_collection</code>
+              <span>Explore the bookmarks in one collection, starting with the most recent.</span>
+            </span>
+            <span class="tool-action">Example <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms and Conditions</a>
+    </nav>
+  </footer>
+</body>
+</html>

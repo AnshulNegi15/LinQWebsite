@@ -45,29 +45,36 @@ const localApi = {
   },
 };
 
-function configureAdminEntry(server) {
+function configurePageEntries(server) {
   server.middlewares.use((req, _res, next) => {
     const url = new URL(req.url, 'http://127.0.0.1');
     if (/^\/admin(?:\/|$)/.test(url.pathname)) {
       req.url = '/admin/index.html' + url.search;
+    } else if (url.pathname === '/mcp') {
+      req.url = '/mcp/index.html' + url.search;
     }
     next();
   });
 }
 
-const adminEntry = {
-  name: 'linq-admin-entry',
-  configureServer: configureAdminEntry,
-  configurePreviewServer: configureAdminEntry,
+const pageEntries = {
+  name: 'linq-page-entries',
+  configureServer: configurePageEntries,
+  configurePreviewServer: configurePageEntries,
 };
 
 export default defineConfig({
-  plugins: [react(), localApi, adminEntry],
+  plugins: [react(), localApi, pageEntries],
   build: {
     rolldownOptions: {
-      input: ['index.html', 'admin/index.html', 'privacy/index.html', 'terms/index.html', 'support/index.html'].map(
-        entry => resolve(import.meta.dirname, entry),
-      ),
+      input: [
+        'index.html',
+        'admin/index.html',
+        'privacy/index.html',
+        'terms/index.html',
+        'support/index.html',
+        'mcp/index.html',
+      ].map(entry => resolve(import.meta.dirname, entry)),
     },
   },
   server: { host: '127.0.0.1', strictPort: true },
