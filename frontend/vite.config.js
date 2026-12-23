@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
@@ -59,6 +60,14 @@ function configurePageEntries(server) {
 
 const pageEntries = {
   name: 'linq-page-entries',
+  transformIndexHtml: {
+    order: 'pre',
+    handler(html) {
+      if (!html.includes('<!-- site-header -->')) return html
+      const header = readFileSync(new URL('./src/site-header.html', import.meta.url), 'utf8')
+      return html.replace('<!-- site-header -->', header.trimEnd())
+    },
+  },
   configureServer: configurePageEntries,
   configurePreviewServer: configurePageEntries,
 };

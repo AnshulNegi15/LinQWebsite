@@ -1,8 +1,8 @@
 {
   "title": "Privacy Policy",
   "metadata": [
-    "Last Updated: November 29, 2026",
-    "Effective Date: November 29, 2026"
+    "Last Updated: December 23, 2026",
+    "Effective Date: December 23, 2026"
   ],
   "sections": [
     {
@@ -132,6 +132,22 @@
         {
           "type": "text",
           "text": "We share information with these providers only as necessary for the relevant functionality. Their processing of information is subject to their respective privacy policies and applicable terms."
+        },
+        {
+          "type": "heading",
+          "text": "Optional AI assistant connections (MCP)"
+        },
+        {
+          "type": "text",
+          "text": "When you approve a connection, your assistant may send LinQ search terms, filters and item identifiers. LinQ returns matching saved links, titles, domains, dates, stars, AI summaries, tags, collections and identifiers from eligible synced private spaces. The connector excludes notes, hidden items, trash and shared spaces. It cannot edit your library."
+        },
+        {
+          "type": "text",
+          "text": "LinQ stores an authorization record for each connection, including the account, assistant, consent, dates and token hashes. Access lasts up to 90 days. Expired records become eligible for cleanup after seven days and revoked records after 30 days, whichever applies first. Cleanup runs during authorization activity. Operational logs can include tool names, status and timing."
+        },
+        {
+          "type": "text",
+          "text": "To revoke all connections for an assistant, start its connection flow again, sign in and choose Manage existing connections on the consent screen. Revocation stops future access. Results already delivered may remain in your assistant’s history under that provider’s privacy and retention settings."
         }
       ]
     },

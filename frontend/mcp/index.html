@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Explore five read-only LinQ MCP tools with sample conversations about bookmarks and collections in ChatGPT and Claude.">
-  <title>LinQ MCP — Ask about the links you saved</title>
+  <meta name="description" content="Connect LinQ Bookmarks to ChatGPT, Claude or Codex with a read-only MCP server. Find saved links by title, domain, tags or summary.">
+  <title>LinQ Bookmarks MCP — Find your saved links</title>
+  <link rel="canonical" href="https://www.trylinq.tech/mcp">
   <link rel="icon" href="/landing/assets/current/linq-icon.png">
   <link rel="preload" as="font" href="/landing/assets/geist.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/mcp/mcp.css">
+  <link rel="stylesheet" href="/src/site-header.css">
   <script type="module" src="/mcp/mcp.js"></script>
 </head>
 <body>
@@ -18,23 +20,16 @@
     <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="folder" viewBox="0 0 24 24"><path d="M2 7V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0 3h20"/></symbol>
   </svg>
-  <header class="site-header">
-    <a class="brand" href="/"><img src="/landing/assets/current/linq-icon.png" width="30" height="30" alt="">LinQ</a>
-    <nav aria-label="Main navigation">
-      <a href="/">Home</a>
-      <a href="#examples">Examples</a>
-      <a href="#tools">Tools</a>
-      <a href="/support/">Support</a>
-    </nav>
-    <a class="store" href="https://apps.apple.com/app/apple-store/id6767166212?pt=128867068&amp;ct=website&amp;mt=8"
-       target="_blank" rel="noopener noreferrer"><img src="/landing/assets/app-store-badge.svg" width="120" height="40" alt="Download LinQ on the App Store"></a>
-  </header>
+  <!-- site-header -->
   <main id="main">
     <section class="hero" aria-labelledby="title">
       <div class="intro">
         <h1 id="title">Ask about the links you saved.</h1>
-        <p>See how ChatGPT and Claude can use LinQ MCP to find your bookmarks and explore your collections.</p>
-        <a href="#tools" class="explore">Explore all five tools <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <p>Save a link on your iPhone. Find it later in ChatGPT, Claude or Codex, even if you forget the title.</p>
+        <div class="mcp-links">
+          <a href="#setup" class="explore">Connect your assistant <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#tools" class="explore">Explore all five tools <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
       </div>
       <div id="examples" role="region" aria-label="Sample conversations" aria-roledescription="carousel">
         <div class="fan" aria-hidden="true">
@@ -103,6 +98,69 @@
       </div>
       <p class="caption">Preview only. These examples use sample bookmarks.</p>
     </section>
+    <section id="setup" aria-labelledby="setup-title">
+      <div class="tools-intro">
+        <h2 id="setup-title">Connect<br><em>LinQ.</em></h2>
+        <p>Copy the server URL, then choose your assistant for setup instructions.</p>
+        <p>You’ll need a synced LinQ account and a workspace that allows custom MCP connections.</p>
+      </div>
+      <div class="guide">
+        <div class="endpoint">
+          <div>
+            <strong>Server URL</strong>
+            <code id="endpoint">https://mcp.trylinq.tech/mcp</code>
+          </div>
+          <button type="button" id="copy" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2"/></svg>
+            <span>Copy URL</span>
+          </button>
+        </div>
+        <p role="status" id="copy-status"></p>
+        <details id="chatgpt" name="assistant">
+          <summary><img src="/mcp/icons/chatgpt.png" alt="" width="30" height="30">ChatGPT</summary>
+          <ol>
+            <li>In <a href="https://chatgpt.com/plugins">ChatGPT Plugins</a>, choose <strong>+ → Add custom MCP server</strong>.</li>
+            <li>Name it LinQ Bookmarks, describe it as read-only bookmark search and paste the server URL.</li>
+            <li>Choose OAuth with a predefined client. Enter <code>linq-chatgpt</code> as the client ID. Leave the secret blank.</li>
+            <li>Review the permissions and create the plugin. Sign in to LinQ, approve access, then select LinQ with @ in a new chat.</li>
+          </ol>
+          <a href="https://developers.openai.com/plugins/deploy/connect-chatgpt">ChatGPT setup help</a>
+        </details>
+        <details id="claude" name="assistant">
+          <summary><img src="/mcp/icons/claude.png" alt="" width="30" height="30">Claude</summary>
+          <ol>
+            <li>Open <strong>Connectors → + Add → Add custom connector</strong>.</li>
+            <li>Name it LinQ Bookmarks and paste the server URL.</li>
+            <li>Choose <strong>OAuth → Your own OAuth client</strong>. Enter <code>linq-claude</code> as the client ID. Leave the secret blank.</li>
+            <li>Select Connect, then sign in to LinQ and approve access.</li>
+          </ol>
+          <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude setup help</a>
+        </details>
+        <details id="codex" name="assistant">
+          <summary><img src="/mcp/icons/codex.png" alt="" width="30" height="30">Codex</summary>
+          <ol>
+            <li>Open <strong>Settings → MCP servers</strong> and add a Streamable HTTP server named <code>linq-bookmarks</code>.</li>
+            <li>Paste the URL. Leave tokens and headers empty, keep the default callback settings and save.</li>
+            <li>Choose Authenticate. Sign in to LinQ and approve access.</li>
+          </ol>
+        </details>
+        <p class="signin">Only sign in at <code>mcp.trylinq.tech</code>. Use your LinQ password or email code.</p>
+        <h3>Access &amp; support</h3>
+        <details id="permissions">
+          <summary>What can it see?</summary>
+          <p>For up to 90 days, the assistant can read synced titles, links, dates, stars, summaries, tags and collections in eligible private spaces you created and own alone. Hidden saves, trash, notes and shared spaces stay private. The tools can’t change your library. <a href="/privacy/#third-party-services">Privacy policy</a></p>
+        </details>
+        <details id="disconnect">
+          <summary>How do I disconnect?</summary>
+          <p>To end all connections for one assistant, start setup again and sign in. On the approval screen open Manage existing connections and choose Disconnect all for that assistant. Earlier chats may retain results.</p>
+        </details>
+        <details id="help">
+          <summary>Having trouble?</summary>
+          <p>Missing setup options? Check with your workspace admin. Use the email shown in LinQ, including your Apple relay address if applicable. Never enter an Apple or Google password here. Accounts requiring another sign-in factor are currently unsupported.</p>
+          <p>Missing links? Check sync and the selected account. Reconnect to approve newly eligible private spaces. If a link is unavailable, open the bookmark in LinQ. <a href="/support/">Contact support</a> without sending passwords or codes.</p>
+        </details>
+      </div>
+    </section>
     <section id="tools" aria-labelledby="tool-title">
       <div class="tools-intro">
         <h2 id="tool-title">Five tools.<br><em>Read only.</em></h2>
@@ -114,7 +172,7 @@
             <span class="tool-copy">
               <strong>Search bookmarks</strong>
               <code>search_bookmarks</code>
-              <span>Find a saved link by title or website. Narrow it down by collection, date or starred status.</span>
+              <span>Find a saved link by title, website, tag or summary. Narrow it down by collection, date or starred status.</span>
             </span>
             <span class="tool-action">Example <svg aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>

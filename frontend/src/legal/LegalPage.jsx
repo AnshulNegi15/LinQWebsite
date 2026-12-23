@@ -47,23 +47,18 @@ export default function LegalPage({ policy, isTerms }) {
 
   return (
     <>
-      <a className="legal-skip" href="#policy">Skip to policy</a>
-      <header className="legal-top">
-        <div className="legal-wrap legal-bar">
-          <a className="legal-brand" href="/"><img src="/landing/assets/current/linq-icon.png" width="28" height="28" alt="" />LinQ</a>
+      <div className="legal-top">
+        <div className="legal-wrap legal-intro">
           <nav className="legal-nav" aria-label="Legal documents">
             <a href="/privacy/" aria-current={isTerms ? undefined : 'page'}>Privacy</a>
             <a href="/terms/" aria-current={isTerms ? 'page' : undefined}>Terms</a>
           </nav>
-        </div>
-        <div className="legal-wrap legal-intro">
-          <a className="legal-home" href="/"><span aria-hidden="true">←</span> Back to LinQ</a>
           <h1>{policy.title}</h1>
           {policy.metadata.length > 0 && (
             <ul className="legal-metadata">{policy.metadata.map(item => <li key={item}>{item}</li>)}</ul>
           )}
         </div>
-      </header>
+      </div>
 
       <main className="legal-wrap legal-layout">
         <nav className="legal-contents" aria-labelledby="contents-heading">

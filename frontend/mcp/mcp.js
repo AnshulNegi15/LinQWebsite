@@ -50,3 +50,26 @@ select(0)
 controls.hidden = false
 window.addEventListener('hashchange', openExample)
 openExample()
+
+function revealGuide() {
+  const target = document.getElementById(location.hash.slice(1))
+  if (!target?.matches('.guide details')) return
+  target.open = true
+  const section = ['chatgpt', 'claude', 'codex'].includes(target.id) ? document.querySelector('.guide') : target
+  section.scrollIntoView({ block: 'start' })
+}
+
+window.addEventListener('hashchange', revealGuide)
+revealGuide()
+
+const copy = document.getElementById('copy')
+copy.hidden = false
+copy.addEventListener('click', async () => {
+  const status = document.getElementById('copy-status')
+  try {
+    await navigator.clipboard.writeText(document.getElementById('endpoint').textContent)
+    status.textContent = 'Server URL copied.'
+  } catch {
+    status.textContent = 'Select the server URL above and copy it manually.'
+  }
+})
